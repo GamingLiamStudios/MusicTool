@@ -1,0 +1,50 @@
+[package]
+name = "musictool"
+version = "0.1.0"
+edition = "2024"
+authors = ["GLStudios <contact@glstudios.org>"]
+
+[package.metadata.vcpkg]
+git = "https://github.com/microsoft/vcpkg"
+rev = "74e6536"                            # 2025.10.17
+dependencies = ["ffmpeg"]
+
+[dependencies]
+tracing = "0.1"
+tracing-subscriber = "0.3"
+thiserror = "2.0"
+
+tokio = { version = "1.48", features = ["full"] }
+
+egui = { default-features = false, version = "0.33", features = ["accesskit"] }
+eframe = { version = "0.33", default-features = false, features = [
+    "wgpu",
+    "wayland",
+    "x11",
+    "accesskit",
+] }
+wgpu = { version = "*", features = ["dx12", "vulkan", "metal", "gles"] }
+font-kit = "0.14"
+
+directories = "6.0"
+serde = { version = "1.0", features = ["derive"] }
+
+# NOTE: Update to ffmpeg8 when vcpkg has it as well
+[target.'cfg(windows)'.dependencies]
+vcpkg = "0.2"
+rusty_ffmpeg = { version = "0.16", features = ["ffmpeg7", "link_vcpkg_ffmpeg"] }
+
+[target.'cfg(unix)'.dependencies]
+rusty_ffmpeg = { version = "0.16", features = [
+    "ffmpeg7",
+    "link_system_ffmpeg",
+] }
+fontconfig = "0.10"
+
+[lints.clippy]
+enum_glob_use = "deny"
+pedantic = "deny"
+nursery = "deny"
+unwrap_used = "deny"
+perf = "deny"
+all = "deny"
