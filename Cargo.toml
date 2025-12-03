@@ -24,13 +24,16 @@ eframe = { version = "0.33", default-features = false, features = [
     "accesskit",
 ] }
 wgpu = { version = "*", features = ["dx12", "vulkan", "metal", "gles"] }
-font-kit = "0.14"
 
 directories = "6.0"
 serde = { version = "1.0", features = ["derive"] }
 
 # NOTE: Update to ffmpeg8 when vcpkg has it as well
 [target.'cfg(windows)'.dependencies]
+windows = { version = "0.62", features = [
+    "Win32_Graphics_DirectWrite",
+    "Media_Protection_PlayReady", # Future plans :3
+] }
 vcpkg = "0.2"
 rusty_ffmpeg = { version = "0.16", features = ["ffmpeg7", "link_vcpkg_ffmpeg"] }
 
