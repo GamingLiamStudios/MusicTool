@@ -5,9 +5,12 @@ edition = "2024"
 authors = ["GLStudios <contact@glstudios.org>"]
 
 [package.metadata.vcpkg]
-git = "https://github.com/microsoft/vcpkg"
-rev = "74e6536"                            # 2025.10.17
+git = "https://github.com/microsoft/vcpkg.git"
+tag = "2025.10.17"                            # 2025.10.17
 dependencies = ["ffmpeg"]
+
+[package.metadata.vcpkg.target]
+x86_64-pc-windows-msvc = { triplet = "x64-windows-static-md", dependencies = ["ffmpeg"] }
 
 [dependencies]
 tracing = "0.1"
@@ -32,10 +35,15 @@ serde = { version = "1.0", features = ["derive"] }
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62", features = [
     "Win32_Graphics_DirectWrite",
+    "Win32_Globalization",
+    "Win32_System_SystemServices",
     "Media_Protection_PlayReady", # Future plans :3
 ] }
-vcpkg = "0.2"
 rusty_ffmpeg = { version = "0.16", features = ["ffmpeg7", "link_vcpkg_ffmpeg"] }
+rangemap = "1.7"
+
+[target.'cfg(windows)'.build-dependencies]
+vcpkg = "0.2"
 
 [target.'cfg(unix)'.dependencies]
 rusty_ffmpeg = { version = "0.16", features = [

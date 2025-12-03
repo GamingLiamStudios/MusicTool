@@ -39,9 +39,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "musictool",
         native_options,
         Box::new(|cc| {
-            // Load system font via font-kit
+            // Load system font via fontconfig/DirectWrite
             let fonts = font::load_system_fonts()?;
             cc.egui_ctx.set_fonts(fonts);
+            // TODO: Async load fonts as they become required during render
 
             Ok(Box::new(App {}))
         }),
